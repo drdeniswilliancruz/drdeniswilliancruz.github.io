@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doce Espírito Santo · Devocional, e-book e materiais | Denis Willian Cruz</title>
+  <meta name="description" content="O devocional de 365 dias (7 dias grátis), o e-book Doce Espírito Santo: Um Amigo Íntimo e materiais para estudo bíblico, de Denis Willian Cruz.">
+  <meta name="theme-color" content="#1C1512">
+  <meta property="og:title" content="Doce Espírito Santo · Devocional, e-book e materiais">
+  <meta property="og:description" content="O devocional de 365 dias (7 dias grátis), o e-book Doce Espírito Santo: Um Amigo Íntimo e materiais para estudo bíblico, de Denis Willian Cruz.">
+  <meta property="og:image" content="https://drdeniswilliancruz.github.io/prod-devocional.jpg">
+  <meta property="og:type" content="product">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fundo: #F5F0EA;
+      --fundo-claro: #FBF9F6;
+      --fundo-escuro: #1C1512;
+      --fundo-escuro-2: #241D1A;
+      --marrom: #8B6655;
+      --marrom-escuro: #5A4035;
+      --bronze: #C9A27E;
+      --champanhe: #E8D3BE;
+      --texto: #292321;
+      --texto-suave: #756B65;
+      --borda: rgba(90, 64, 53, 0.16);
+      --borda-escura: rgba(232, 211, 190, 0.14);
+      --raio: 24px;
+      --sombra: 0 18px 45px rgba(55, 40, 32, 0.10);
+      --grad: linear-gradient(100deg, #E8D3BE 0%, #C9A27E 45%, #B18B77 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", system-ui, sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1080px, 90%); margin: 0 auto; }
+    .estreito { width: min(720px, 90%); margin: 0 auto; }
+
+    .rotulo { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--marrom); font-weight: 600; display: flex; align-items: center; gap: 12px; }
+    .rotulo::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    h2 { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; letter-spacing: -.5px; margin: 14px 0 18px; }
+    .texto-suave { color: var(--texto-suave); font-size: 17px; }
+    section { padding: 88px 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 30px; border-radius: 999px; font-weight: 700; font-size: 16px; transition: transform .25s ease, box-shadow .25s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ouro { background: var(--grad); color: var(--fundo-escuro); box-shadow: 0 14px 36px rgba(201,162,126,.32); }
+    .btn-escuro { background: var(--marrom-escuro); color: #fff; box-shadow: 0 14px 32px rgba(90,64,53,.22); }
+    .nota-btn { font-size: 13px; color: var(--texto-suave); margin-top: 12px; }
+
+    /* Topo */
+    .topo { background: var(--fundo-escuro); color: #fff; padding: 64px 0 80px; position: relative; overflow: hidden; }
+    .topo::before { content: ""; position: absolute; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,126,.22), transparent 65%); top: -160px; right: -200px; }
+    .topo-grade { display: grid; gap: 40px; align-items: center; position: relative; }
+    .voltar { font-size: 13px; color: rgba(232,211,190,.7); display: inline-block; margin-bottom: 28px; }
+    .voltar:hover { color: var(--champanhe); }
+    .selo { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--borda-escura); background: rgba(255,255,255,.04); color: var(--champanhe); font-size: 11.5px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; }
+    .topo h1 { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(40px, 9vw, 68px); line-height: 1.04; letter-spacing: -1px; margin: 22px 0 18px; }
+    .topo h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .topo .lead { color: rgba(255,255,255,.74); font-size: 18px; max-width: 540px; }
+    .preco-topo { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 22px; }
+    .preco-topo strong { font-family: "Playfair Display", serif; font-size: 44px; color: var(--champanhe); }
+    .preco-topo span { color: rgba(255,255,255,.6); font-size: 14px; }
+    .topo .nota-btn { color: rgba(255,255,255,.55); }
+    .mockup { max-width: 520px; margin: 0 auto; }
+    .mockup img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+
+    /* Para quem */
+    .cartoes { display: grid; gap: 16px; margin-top: 34px; }
+    .cartao { background: var(--fundo-claro); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px 26px; box-shadow: var(--sombra); }
+    .cartao strong { display: block; font-size: 17px; margin-bottom: 6px; }
+    .cartao p { color: var(--texto-suave); font-size: 15.5px; }
+
+    /* O que tem dentro */
+    .dentro { background: var(--fundo-claro); }
+    .itens { display: grid; gap: 18px; margin-top: 34px; }
+    .item { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: var(--raio); border: 1px solid var(--borda); background: var(--fundo); }
+    .item svg { flex: none; width: 28px; height: 28px; color: var(--marrom); margin-top: 2px; }
+    .item strong { display: block; font-size: 17px; }
+    .item span { color: var(--texto-suave); font-size: 15px; }
+    .em-breve { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--marrom); background: rgba(201,162,126,.22); padding: 2px 10px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+
+    /* Citação */
+    .citacao { background: var(--fundo-escuro); color: var(--champanhe); text-align: center; padding: 80px 0; }
+    .citacao p { font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(24px, 5vw, 36px); line-height: 1.35; max-width: 760px; margin: 0 auto; }
+    .citacao small { display: block; margin-top: 18px; font-size: 14px; color: rgba(232,211,190,.6); letter-spacing: 1px; }
+
+    /* Autor */
+    .autor-grade { display: grid; gap: 34px; align-items: center; }
+    .autor-foto { max-width: 340px; margin: 0 auto; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 4 / 5; }
+    .autor-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .marcas { list-style: none; display: grid; gap: 10px; margin-top: 20px; color: var(--texto-suave); }
+    .marcas li { display: flex; gap: 12px; }
+    .marcas li::before { content: "✦"; color: var(--bronze); }
+
+    /* Oferta */
+    .oferta { background: var(--fundo-claro); }
+    .caixa-oferta { background: var(--fundo-escuro); color: #fff; border-radius: 32px; padding: 44px 32px; text-align: center; box-shadow: 0 30px 70px rgba(28,21,18,.25); max-width: 560px; margin: 34px auto 0; }
+    .caixa-oferta h3 { font-family: "Playfair Display", serif; font-weight: 600; font-size: 26px; color: var(--champanhe); }
+    .caixa-oferta ul { list-style: none; text-align: left; margin: 24px auto 28px; display: grid; gap: 10px; max-width: 380px; color: rgba(255,255,255,.8); font-size: 15.5px; }
+    .caixa-oferta li { display: flex; gap: 10px; }
+    .caixa-oferta li::before { content: "✓"; color: var(--bronze); font-weight: 700; }
+    .caixa-oferta .valor { font-family: "Playfair Display", serif; font-size: 56px; color: var(--champanhe); line-height: 1; }
+    .caixa-oferta .valor-nota { color: rgba(255,255,255,.6); font-size: 14px; margin: 8px 0 26px; }
+    .caixa-oferta .nota-btn { color: rgba(255,255,255,.55); }
+    .garantia { display: flex; gap: 18px; align-items: center; max-width: 560px; margin: 30px auto 0; padding: 22px 24px; border-radius: var(--raio); border: 1px dashed var(--bronze); background: var(--fundo); }
+    .garantia svg { flex: none; width: 46px; height: 46px; color: var(--marrom); }
+    .garantia p { color: var(--texto-suave); font-size: 15px; }
+    .garantia strong { color: var(--texto); }
+
+    /* FAQ */
+    details { border-bottom: 1px solid var(--borda); padding: 20px 0; }
+    details summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after { content: "+"; color: var(--marrom); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--texto-suave); margin-top: 12px; font-size: 15.5px; }
+
+    .final { text-align: center; background: var(--fundo-escuro); color: #fff; }
+    .final h2 { color: var(--champanhe); }
+    .final p { color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto 30px; }
+    footer { background: #140F0D; color: rgba(232,211,190,.5); text-align: center; font-size: 13px; padding: 28px 0; }
+    footer a { color: var(--champanhe); }
+
+    /* Botão fixo no celular */
+    .barra-compra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(28,21,18,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; gap: 12px; transform: translateY(110%); transition: transform .35s ease; }
+    .barra-compra.visivel { transform: none; }
+    .barra-compra span { color: var(--champanhe); font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .barra-compra .btn { padding: 13px 22px; font-size: 15px; }
+
+    @media (min-width: 860px) {
+      .topo { padding: 56px 0 96px; }
+      .topo-grade { grid-template-columns: 1.05fr .95fr; }
+      .cartoes { grid-template-columns: repeat(3, 1fr); }
+      .itens { grid-template-columns: repeat(2, 1fr); }
+      .autor-grade { grid-template-columns: .8fr 1.2fr; }
+      .barra-compra { display: none; }
+    }
+  </style>
+
+  <style>
+    .planos-grade { display: grid; gap: 18px; max-width: 760px; margin: 34px auto 0; }
+    .plano { background: var(--fundo-escuro); color: #fff; border-radius: 28px; padding: 34px 28px; text-align: center; position: relative; box-shadow: 0 24px 60px rgba(28,21,18,.22); }
+    .plano.claro { background: var(--fundo-claro); color: var(--texto); border: 1px solid var(--borda); box-shadow: var(--sombra); }
+    .plano .selo-plano { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--grad); color: var(--fundo-escuro); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+    .plano h3 { font-family: "Space Grotesk", sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--bronze); }
+    .plano .valor { font-family: "Playfair Display", serif; font-size: 52px; line-height: 1; margin: 14px 0 4px; color: var(--champanhe); }
+    .plano.claro .valor { color: var(--marrom-escuro); }
+    .plano .valor small { font-size: 18px; color: inherit; opacity: .7; }
+    .plano p { font-size: 14.5px; opacity: .75; margin-bottom: 22px; }
+    .plano .btn { width: 100%; }
+    .produtos { display: grid; gap: 22px; margin-top: 34px; }
+    .produto { background: var(--fundo-claro); border: 1px solid var(--borda); border-radius: 28px; overflow: hidden; box-shadow: var(--sombra); display: flex; flex-direction: column; }
+    .produto img { width: 100%; aspect-ratio: 576 / 629; object-fit: cover; }
+    .produto .corpo { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .produto h3 { font-family: "Playfair Display", serif; font-weight: 600; font-size: 24px; line-height: 1.2; }
+    .produto p { color: var(--texto-suave); font-size: 15px; flex: 1; }
+    .produto .preco { font-family: "Playfair Display", serif; font-size: 30px; color: var(--marrom-escuro); }
+    .produto .preco small { font-family: "DM Sans", sans-serif; font-size: 13px; color: var(--texto-suave); margin-left: 6px; }
+    .produto .btn { width: 100%; }
+    .atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .atalhos a { border: 1px solid var(--borda-escura); color: var(--champanhe); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 600; }
+    @media (min-width: 760px) { .planos-grade { grid-template-columns: 1fr 1fr; align-items: center; } .produtos { grid-template-columns: repeat(2, 1fr); } }
+      .bloco-prod { display: grid; gap: 34px; align-items: center; }
+    .bloco-prod .imagem img { width: 100%; height: auto; border-radius: 24px; box-shadow: var(--sombra); }
+    .lista-curta { list-style: none; display: grid; gap: 8px; margin: 18px 0 24px; color: var(--texto-suave); }
+    .lista-curta li { display: flex; gap: 10px; } .lista-curta li::before { content: "✦"; color: var(--bronze); }
+    .menu-loja { position: sticky; top: 0; z-index: 30; background: rgba(28,21,18,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .menu-loja .container { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
+    .menu-loja a { color: var(--champanhe); font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+    .menu-loja a:hover { background: rgba(255,255,255,.07); }
+    section[id] { scroll-margin-top: 60px; }
+    @media (min-width: 860px) { .bloco-prod { grid-template-columns: 1fr 1fr; } .bloco-prod.inverte .imagem { order: 2; } }
+  </style>
+
+  <style>
+    /* ===== vitrine cinematográfica ===== */
+    .vitrine { position: relative; height: min(92vh, 760px); min-height: 560px; overflow: hidden; background: #120d0b; color: #fff; }
+    .vitrine .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; overflow: hidden; }
+    .vitrine .slide.ativo { opacity: 1; }
+    .vitrine .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transform: scale(1.04); }
+    .vitrine .slide.ativo img { animation: kenburns 7.5s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.04) translate(0,0); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+    .vitrine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,13,11,.55) 0%, rgba(18,13,11,0) 30%, rgba(18,13,11,.25) 55%, rgba(18,13,11,.95) 100%); pointer-events: none; }
+    .vitrine .conteudo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 44px; }
+    .vitrine .voltar { position: absolute; top: 22px; left: 5%; z-index: 3; }
+    .vitrine h1 { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(36px, 8.5vw, 64px); line-height: 1.04; letter-spacing: -1px; margin: 14px 0 10px; }
+    .vitrine h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .vitrine .legenda { color: var(--champanhe); font-size: 15px; min-height: 24px; transition: opacity .5s; }
+    .vitrine .pontos { display: flex; gap: 8px; margin: 18px 0 22px; }
+    .vitrine .pontos button { width: 26px; height: 3px; border: 0; border-radius: 3px; background: rgba(255,255,255,.3); cursor: pointer; padding: 0; transition: background .3s, width .3s; }
+    .vitrine .pontos button.ativo { background: var(--bronze); width: 44px; }
+    /* ===== folheie por dentro ===== */
+    .por-dentro { margin-top: 30px; }
+    .por-dentro h4 { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--marrom); margin-bottom: 14px; }
+    .folhas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; -webkit-overflow-scrolling: touch; }
+    .folha { flex: none; width: 168px; scroll-snap-align: start; position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 26px rgba(40,25,15,.22); background: #fff; cursor: zoom-in; border: 0; padding: 0; }
+    .folha img { width: 100%; height: auto; display: block; }
+    .folha.trancada { cursor: default; }
+    .folha.trancada::after { content: "🔒  No material completo"; position: absolute; inset: auto 0 0 0; padding: 26px 10px 10px; font-size: 11.5px; font-weight: 600; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(28,21,18,.88)); }
+    .folha .ver { position: absolute; top: 8px; right: 8px; background: rgba(28,21,18,.82); color: var(--champanhe); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .leitor { position: fixed; inset: 0; z-index: 90; background: rgba(12,9,8,.94); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .leitor.aberto { display: flex; }
+    .leitor img { max-width: min(640px, 100%); max-height: 88vh; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .leitor button { position: absolute; top: 16px; right: 18px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; }
+    .leitor p { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(232,211,190,.75); font-size: 13px; }
+    @media (min-width: 760px) { .folha { width: 200px; } }
+    @media (max-width: 759px) {
+      .vitrine { height: auto; min-height: 0; padding-top: 0; }
+      .vitrine .slide { bottom: auto; height: 118vw; max-height: 560px; }
+      .vitrine .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,13,11,.35) 0%, rgba(18,13,11,0) 25%, rgba(18,13,11,0) 70%, #120d0b 100%); }
+      .vitrine::after { display: none; }
+      .vitrine .conteudo { position: relative; padding-top: calc(min(118vw, 560px) - 24px); }
+    }
+    @media (min-width: 760px) { .vitrine .slide img { object-fit: contain; object-position: right center; } .vitrine .slide { background: #1a120d; } .vitrine .conteudo .container > * { max-width: 46%; } .vitrine .conteudo { top: 0; display: flex; align-items: center; padding: 0; } }
+    @media (prefers-reduced-motion: reduce) { .vitrine .slide.ativo img { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="vitrine" id="vitrine">
+    <div class="slide ativo" data-legenda="E-book · Doce Espírito Santo: Um Amigo Íntimo"><img src="prod-ebook.jpg" alt="E-book · Doce Espírito Santo: Um Amigo Íntimo"></div>
+    <div class="slide" data-legenda="Manual da Bíblia · os 66 livros explicados"><img src="prod-manual.jpg" alt="Manual da Bíblia · os 66 livros explicados" loading="lazy"></div>
+    <div class="slide" data-legenda="Pacote Estudos Bíblicos · 6 estudos"><img src="prod-estudos.jpg" alt="Pacote Estudos Bíblicos · 6 estudos" loading="lazy"></div>
+    <div class="slide" data-legenda="Planos de Leitura Bíblica · 8 jornadas"><img src="prod-planos.jpg" alt="Planos de Leitura Bíblica · 8 jornadas" loading="lazy"></div>
+    <div class="slide" data-legenda="Biblioteca Completa · tudo junto"><img src="prod-combo.jpg" alt="Biblioteca Completa · tudo junto" loading="lazy"></div>
+    <div class="slide" data-legenda="Devocional de 365 dias · no seu celular"><img src="prod-devocional.jpg" alt="Devocional de 365 dias · no seu celular" loading="lazy"></div>
+    <a href="./" class="voltar">← Dr. Denis Willian Cruz</a>
+    <div class="conteudo"><div class="container">
+      <span class="selo">Devocional · E-book · Materiais</span>
+      <h1>Doce Espírito Santo: <em>um amigo íntimo</em></h1>
+      <p class="legenda" id="legenda">E-book · Doce Espírito Santo: Um Amigo Íntimo</p>
+      <div class="pontos" id="pontos"><button aria-label="Imagem 1" class="ativo"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button><button aria-label="Imagem 5"></button><button aria-label="Imagem 6"></button></div>
+      <div class="atalhos"><a href="#devocional">Devocional · 7 dias grátis</a><a href="#ebook">E-book</a><a href="#materiais">Materiais</a><a href="#combo">Combo · R$ 97</a></div>
+    </div></div>
+  </header>
+  <nav class="menu-loja"><div class="container"><a href="#devocional">Devocional</a><a href="#ebook">E-book</a><a href="#materiais">Materiais</a><a href="#duvidas">Dúvidas</a><a href="./">Site</a></div></nav>
+
+  <section id="devocional">
+    <div class="container">
+      <div class="bloco-prod">
+        <div class="imagem"><img src="prod-devocional.jpg" alt="App Devocional Doce Espírito Santo" width="600" height="500"></div>
+        <div>
+          <div class="rotulo">App · 365 dias</div>
+          <h2>Devocional Doce Espírito Santo</h2>
+          <p class="texto-suave">Um encontro por dia para aprender a perceber a presença do Doce Espírito Santo: a Bíblia, a oração e o silêncio diante dele.</p>
+          <ul class="lista-curta"><li>Texto bíblico com contexto, reflexão e oração</li><li>Prática de presença com fundo musical</li><li>Narração em áudio de cada dia</li><li>Diário espiritual e progresso salvos na sua conta</li></ul>
+          <a href="https://doce-espirito-santo-app.vercel.app" class="btn btn-ouro" target="_blank" rel="noopener">Começar grátis no app</a>
+          <p class="nota-btn">Os 7 primeiros dias são grátis, sem cartão.</p>
+        </div>
+      </div>
+      <div class="itens" style="display:none">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6"/></svg><div><strong>Texto bíblico com contexto</strong><span>A passagem do dia explicada de forma simples e fiel.</span></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><path d="M12 7v6M9 10h6"/></svg><div><strong>Reflexão e oração</strong><span>Para transformar a leitura em conversa com o Eterno.</span></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><div><strong>Prática de presença com fundo musical</strong><span>Um cronômetro de oração com um pad suave para ficar em silêncio diante dele.</span></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><div><strong>Narração em áudio</strong><span>Ouça o devocional do dia no caminho, no trabalho ou antes de dormir.</span></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><strong>Diário espiritual e progresso</strong><span>Suas anotações e sua jornada ficam salvas na sua conta.</span></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><strong>12 meses, 52 semanas, 365 dias</strong><span>Uma jornada organizada para um ano inteiro de intimidade.</span></div></div>
+      
+      <div style="text-align:center;margin-top:56px"><div class="rotulo" style="justify-content:center">Planos do devocional</div><h2>Para continuar depois dos 7 dias</h2></div>
+      <div class="planos-grade">
+        <div class="plano"><span class="selo-plano">Mais escolhido</span><h3>Anual</h3><div class="valor">R$ 147<small>/ano</small></div><p>Equivale a R$ 12,25 por mês. Os 365 dias completos.</p><a href="https://pay.kiwify.com.br/biLMQ3U" class="btn btn-ouro" target="_blank" rel="noopener">Assinar o anual</a></div>
+        <div class="plano claro"><h3>Mensal</h3><div class="valor">R$ 19,90<small>/mês</small></div><p>Cancele quando quiser.</p><a href="https://pay.kiwify.com.br/Otggh2I" class="btn btn-escuro" target="_blank" rel="noopener">Assinar o mensal</a></div>
+      </div>
+      
+      <p class="nota-btn" style="text-align:center;margin-top:22px">Depois do pagamento, entre no app com o mesmo e-mail da compra. Cada assinatura pode ser usada em até 2 aparelhos.</p>
+    </div>
+  </section>
+
+  <div class="citacao"><div class="container"><p>"O Eterno prefere formar amigos antes de levantar ministros."</p><small>Doce Espírito Santo: Um Amigo Íntimo</small></div></div>
+
+  <section id="ebook" class="dentro">
+    <div class="container">
+      <div class="bloco-prod inverte">
+        <div class="imagem"><img src="prod-ebook.jpg" alt="E-book Doce Espírito Santo: Um Amigo Íntimo" width="576" height="629" loading="lazy"></div>
+        <div>
+          <div class="rotulo">E-book</div>
+          <h2>Doce Espírito Santo: Um Amigo Íntimo</h2>
+          <p class="texto-suave">A história de um menino comum que descobriu que o Eterno prefere formar amigos antes de levantar ministros. O livro que deu origem ao devocional.</p>
+          <ul class="lista-curta"><li>12 capítulos ilustrados</li><li>Orações e páginas para viver cada mensagem</li><li>Leitura no celular, no tablet ou no computador</li></ul>
+          <div class="preco-topo" style="margin:0 0 18px"><strong style="color:var(--marrom-escuro);font-size:40px">R$ 37</strong><span style="color:var(--texto-suave)">pagamento único · acesso imediato</span></div>
+          <a href="https://pay.kiwify.com.br/v0ah5Iv" class="btn btn-escuro" target="_blank" rel="noopener">Quero o e-book</a>
+          <p class="nota-btn">Garantia de 7 dias.</p>
+        </div>
+      </div>
+      <div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/ebook-1.jpg"><img src="previa/ebook-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/ebook-2.jpg"><img src="previa/ebook-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/ebook-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/ebook-4.jpg" alt="" loading="lazy"></div></div></div>
+    </div>
+  </section>
+
+  <section id="materiais">
+    <div class="container">
+      <div class="rotulo">Materiais complementares · PDF</div>
+      <h2>Para ir mais fundo na Palavra</h2>
+      <p class="texto-suave">Para estudo pessoal, discipulado e células. Acesso imediato após a compra.</p>
+      <div class="produto" id="combo" style="margin-top:34px;border:2px solid var(--bronze)">
+        <img src="prod-combo.jpg" alt="Biblioteca Completa: e-book, Manual da Bíblia e 6 estudos" loading="lazy">
+        <div class="corpo"><span class="em-breve" style="align-self:flex-start;margin:0">Mais vantajoso</span><h3>Biblioteca Completa</h3>
+          <p>Tudo junto: o e-book Doce Espírito Santo, o Manual da Bíblia e o Pacote Estudos Bíblicos com os 6 estudos e os Planos de Leitura. 8 PDFs, mais de 600 páginas.</p>
+          <div class="preco"><span style="font-size:18px;text-decoration:line-through;color:var(--texto-suave);margin-right:8px">R$ 121</span>R$ 97<small>pagamento único · PDF</small></div>
+          <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20a%20Biblioteca%20Completa." class="btn btn-ouro" data-produto="combo" target="_blank" rel="noopener">Quero a Biblioteca Completa</a></div></div>
+      <div class="produtos">
+        <div class="produto" id="manual"><img src="prod-manual.jpg" alt="Manual da Bíblia" loading="lazy">
+          <div class="corpo"><h3>Manual da Bíblia</h3><p>Os 66 livros explicados, um por um: autor, data, resumo, Cristo e o Doce Espírito Santo em cada livro, linha do tempo e aplicação prática. 161 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/manual-1.jpg"><img src="previa/manual-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/manual-2.jpg"><img src="previa/manual-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/manual-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/manual-4.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 37<small>pagamento único · PDF</small></div>
+          <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Manual%20da%20B%C3%ADblia." class="btn btn-escuro" data-produto="manual" target="_blank" rel="noopener">Quero este material</a></div></div>
+        <div class="produto" id="estudos"><img src="prod-estudos.jpg" alt="Pacote Estudos Bíblicos" loading="lazy">
+          <div class="corpo"><h3>Pacote Estudos Bíblicos</h3><p>Seis estudos em PDF: Enoque, Seitas e Heresias, O Anticristo, Escatologia, Planos de Leitura e Efésios. Mais de 200 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/estudos-1.jpg"><img src="previa/estudos-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/estudos-2.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-4.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-5.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 47<small>pagamento único · PDF</small></div>
+          <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Pacote%20Estudos%20B%C3%ADblicos." class="btn btn-escuro" data-produto="estudos" target="_blank" rel="noopener">Quero este material</a></div></div>
+        <div class="produto" id="planos"><img src="prod-planos.jpg" alt="Planos de Leitura Bíblica" loading="lazy">
+          <div class="corpo"><h3>Planos de Leitura Bíblica</h3><p>Oito jornadas para ler a Bíblia com constância, no seu ritmo. Perfeito para usar junto com o devocional. 48 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/planos-1.jpg"><img src="previa/planos-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/planos-2.jpg"><img src="previa/planos-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/planos-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/planos-4.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 12,90<small>pagamento único · PDF</small></div>
+          <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Planos%20de%20Leitura%20B%C3%ADblica." class="btn btn-escuro" data-produto="planos" target="_blank" rel="noopener">Quero este material</a></div></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="autor-sec" style="background:var(--fundo-claro)">
+    <div class="container autor-grade">
+      <div class="autor-foto"><img src="foto-denis.jpg" alt="Denis Willian Cruz" loading="lazy"></div>
+      <div>
+        <div class="rotulo">Sobre o autor</div>
+        <h2>Denis Willian Cruz</h2>
+        <p class="texto-suave">Psicoterapeuta Integrativo e Psicanalista Clínico, cristão e estudioso de teologia. Une o cuidado com as emoções ao caminho da fé, ajudando pessoas a viverem uma espiritualidade mais próxima, leve e verdadeira.</p>
+        <ul class="marcas"><li>Mais de 1.000 vidas impactadas com terapia</li><li>Formação em psicoterapia, psicanálise e teologia</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <div class="estreito">
+      <div class="rotulo">Perguntas frequentes</div>
+      <h2>Dúvidas comuns</h2>
+      <details><summary>Como funciona o teste grátis?</summary><p>Os 7 primeiros dias do devocional são liberados para qualquer pessoa. Abra o app e comece, sem pagar nada.</p></details>
+      <details><summary>Preciso baixar na loja?</summary><p>Não. O app abre pelo link e você coloca na tela de início do celular, como um aplicativo. Dentro do app tem o passo a passo para iPhone e Android.</p></details>
+      <details><summary>Comprei. Como acesso?</summary><p>Abra o app, vá em Perfil › Entrar e crie sua conta com o mesmo e-mail usado na compra. Confirme o e-mail e os 365 dias estarão liberados.</p></details>
+      <details><summary>Posso usar em mais de um aparelho?</summary><p>Sim, em até 2 aparelhos, por exemplo o celular e o tablet.</p></details>
+      <details><summary>Como cancelo o plano mensal?</summary><p>Pela própria Kiwify, no e-mail da compra. O acesso continua até o fim do período já pago.</p></details>
+      <details><summary>Como recebo o e-book e os materiais?</summary><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso à área de membros, com os PDFs para ler ou baixar. Todos têm garantia de 7 dias.</p></details>
+      <details><summary>Ficou com alguma dúvida?</summary><p>Fale comigo pelo <a href="https://wa.me/5594984251206" target="_blank" rel="noopener" style="color:var(--marrom);font-weight:600">WhatsApp</a>.</p></details>
+
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="container"><h2>Ele já está aqui. Aprenda a percebê-lo.</h2><p>Comece hoje com os 7 dias grátis do devocional.</p><a href="https://doce-espirito-santo-app.vercel.app" class="btn btn-ouro" target="_blank" rel="noopener">Começar grátis no app</a></div>
+  </section>
+
+  <footer><div class="container">© Denis Willian Cruz · <a href="./">Voltar ao site</a></div></footer>
+  <div class="leitor" id="leitor" role="dialog" aria-modal="true"><button aria-label="Fechar">×</button><img alt="Página de amostra"><p>Amostra · o conteúdo completo vem no material</p></div>
+  <script>
+  (function(){
+    var v=document.getElementById('vitrine'); if(!v) return;
+    var sl=[].slice.call(v.querySelectorAll('.slide')), pt=[].slice.call(document.querySelectorAll('#pontos button')), lg=document.getElementById('legenda'), i=0, t;
+    function ir(n){ sl[i].classList.remove('ativo'); pt[i].classList.remove('ativo'); i=(n+sl.length)%sl.length;
+      var img=sl[i].querySelector('img'); if(img.loading==='lazy') img.loading='eager';
+      sl[i].classList.add('ativo'); pt[i].classList.add('ativo'); lg.style.opacity=0; setTimeout(function(){lg.textContent=sl[i].dataset.legenda; lg.style.opacity=1;},350); }
+    function auto(){ clearInterval(t); t=setInterval(function(){ir(i+1)},5500); }
+    pt.forEach(function(b,k){ b.addEventListener('click',function(){ir(k);auto();}); }); auto();
+    var L=document.getElementById('leitor'), LI=L.querySelector('img');
+    document.querySelectorAll('[data-ampliar]').forEach(function(b){ b.addEventListener('click',function(){ LI.src=b.dataset.ampliar; L.classList.add('aberto'); }); });
+    L.addEventListener('click',function(e){ if(e.target!==LI) L.classList.remove('aberto'); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') L.classList.remove('aberto'); });
+  })();
+  </script>
+</body>
+</html>
