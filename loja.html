@@ -166,7 +166,7 @@
     .atalhos a { border: 1px solid var(--borda-escura); color: var(--champanhe); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 600; }
     @media (min-width: 760px) { .planos-grade { grid-template-columns: 1fr 1fr; align-items: center; } .produtos { grid-template-columns: repeat(2, 1fr); } }
       .bloco-prod { display: grid; gap: 34px; align-items: center; }
-    .bloco-prod .imagem img { width: 100%; border-radius: 24px; box-shadow: var(--sombra); }
+    .bloco-prod .imagem img { width: 100%; height: auto; border-radius: 24px; box-shadow: var(--sombra); }
     .lista-curta { list-style: none; display: grid; gap: 8px; margin: 18px 0 24px; color: var(--texto-suave); }
     .lista-curta li { display: flex; gap: 10px; } .lista-curta li::before { content: "✦"; color: var(--bronze); }
     .menu-loja { position: sticky; top: 0; z-index: 30; background: rgba(28,21,18,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -176,16 +176,66 @@
     section[id] { scroll-margin-top: 60px; }
     @media (min-width: 860px) { .bloco-prod { grid-template-columns: 1fr 1fr; } .bloco-prod.inverte .imagem { order: 2; } }
   </style>
+
+  <style>
+    /* ===== vitrine cinematográfica ===== */
+    .vitrine { position: relative; height: min(92vh, 760px); min-height: 560px; overflow: hidden; background: #120d0b; color: #fff; }
+    .vitrine .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; overflow: hidden; }
+    .vitrine .slide.ativo { opacity: 1; }
+    .vitrine .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transform: scale(1.04); }
+    .vitrine .slide.ativo img { animation: kenburns 7.5s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.04) translate(0,0); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+    .vitrine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,13,11,.55) 0%, rgba(18,13,11,0) 30%, rgba(18,13,11,.25) 55%, rgba(18,13,11,.95) 100%); pointer-events: none; }
+    .vitrine .conteudo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 44px; }
+    .vitrine .voltar { position: absolute; top: 22px; left: 5%; z-index: 3; }
+    .vitrine h1 { font-family: "Playfair Display", serif; font-weight: 600; font-size: clamp(36px, 8.5vw, 64px); line-height: 1.04; letter-spacing: -1px; margin: 14px 0 10px; }
+    .vitrine h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .vitrine .legenda { color: var(--champanhe); font-size: 15px; min-height: 24px; transition: opacity .5s; }
+    .vitrine .pontos { display: flex; gap: 8px; margin: 18px 0 22px; }
+    .vitrine .pontos button { width: 26px; height: 3px; border: 0; border-radius: 3px; background: rgba(255,255,255,.3); cursor: pointer; padding: 0; transition: background .3s, width .3s; }
+    .vitrine .pontos button.ativo { background: var(--bronze); width: 44px; }
+    /* ===== folheie por dentro ===== */
+    .por-dentro { margin-top: 30px; }
+    .por-dentro h4 { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--marrom); margin-bottom: 14px; }
+    .folhas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; -webkit-overflow-scrolling: touch; }
+    .folha { flex: none; width: 168px; scroll-snap-align: start; position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 26px rgba(40,25,15,.22); background: #fff; cursor: zoom-in; border: 0; padding: 0; }
+    .folha img { width: 100%; height: auto; display: block; }
+    .folha.trancada { cursor: default; }
+    .folha.trancada::after { content: "🔒  No material completo"; position: absolute; inset: auto 0 0 0; padding: 26px 10px 10px; font-size: 11.5px; font-weight: 600; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(28,21,18,.88)); }
+    .folha .ver { position: absolute; top: 8px; right: 8px; background: rgba(28,21,18,.82); color: var(--champanhe); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .leitor { position: fixed; inset: 0; z-index: 90; background: rgba(12,9,8,.94); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .leitor.aberto { display: flex; }
+    .leitor img { max-width: min(640px, 100%); max-height: 88vh; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .leitor button { position: absolute; top: 16px; right: 18px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; }
+    .leitor p { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(232,211,190,.75); font-size: 13px; }
+    @media (min-width: 760px) { .folha { width: 200px; } }
+    @media (max-width: 759px) {
+      .vitrine { height: auto; min-height: 0; padding-top: 0; }
+      .vitrine .slide { bottom: auto; height: 118vw; max-height: 560px; }
+      .vitrine .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,13,11,.35) 0%, rgba(18,13,11,0) 25%, rgba(18,13,11,0) 70%, #120d0b 100%); }
+      .vitrine::after { display: none; }
+      .vitrine .conteudo { position: relative; padding-top: calc(min(118vw, 560px) - 24px); }
+    }
+    @media (min-width: 760px) { .vitrine .slide img { object-fit: contain; object-position: right center; } .vitrine .slide { background: #1a120d; } .vitrine .conteudo .container > * { max-width: 46%; } .vitrine .conteudo { top: 0; display: flex; align-items: center; padding: 0; } }
+    @media (prefers-reduced-motion: reduce) { .vitrine .slide.ativo img { animation: none; } }
+  </style>
 </head>
 <body>
-  <header class="topo">
-    <div class="container">
-      <a href="./" class="voltar">← Dr. Denis Willian Cruz</a>
+  <header class="vitrine" id="vitrine">
+    <div class="slide ativo" data-legenda="E-book · Doce Espírito Santo: Um Amigo Íntimo"><img src="prod-ebook.jpg" alt="E-book · Doce Espírito Santo: Um Amigo Íntimo"></div>
+    <div class="slide" data-legenda="Manual da Bíblia · os 66 livros explicados"><img src="prod-manual.jpg" alt="Manual da Bíblia · os 66 livros explicados" loading="lazy"></div>
+    <div class="slide" data-legenda="Pacote Estudos Bíblicos · 6 estudos"><img src="prod-estudos.jpg" alt="Pacote Estudos Bíblicos · 6 estudos" loading="lazy"></div>
+    <div class="slide" data-legenda="Planos de Leitura Bíblica · 8 jornadas"><img src="prod-planos.jpg" alt="Planos de Leitura Bíblica · 8 jornadas" loading="lazy"></div>
+    <div class="slide" data-legenda="Biblioteca Completa · tudo junto"><img src="prod-combo.jpg" alt="Biblioteca Completa · tudo junto" loading="lazy"></div>
+    <div class="slide" data-legenda="Devocional de 365 dias · no seu celular"><img src="prod-devocional.jpg" alt="Devocional de 365 dias · no seu celular" loading="lazy"></div>
+    <a href="./" class="voltar">← Dr. Denis Willian Cruz</a>
+    <div class="conteudo"><div class="container">
       <span class="selo">Devocional · E-book · Materiais</span>
       <h1>Doce Espírito Santo: <em>um amigo íntimo</em></h1>
-      <p class="lead">Tudo o que nasceu do livro, num só lugar: o devocional de 365 dias no celular, o e-book e materiais para ir mais fundo na Palavra.</p>
-      <div class="atalhos"><a href="#devocional">Devocional · 7 dias grátis</a><a href="#ebook">E-book · R$ 37</a><a href="#materiais">Materiais</a><a href="#combo">Combo · R$ 97</a></div>
-    </div>
+      <p class="legenda" id="legenda">E-book · Doce Espírito Santo: Um Amigo Íntimo</p>
+      <div class="pontos" id="pontos"><button aria-label="Imagem 1" class="ativo"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button><button aria-label="Imagem 5"></button><button aria-label="Imagem 6"></button></div>
+      <div class="atalhos"><a href="#devocional">Devocional · 7 dias grátis</a><a href="#ebook">E-book</a><a href="#materiais">Materiais</a><a href="#combo">Combo · R$ 97</a></div>
+    </div></div>
   </header>
   <nav class="menu-loja"><div class="container"><a href="#devocional">Devocional</a><a href="#ebook">E-book</a><a href="#materiais">Materiais</a><a href="#duvidas">Dúvidas</a><a href="./">Site</a></div></nav>
 
@@ -236,6 +286,7 @@
           <p class="nota-btn">Garantia de 7 dias.</p>
         </div>
       </div>
+      <div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/ebook-1.jpg"><img src="previa/ebook-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/ebook-2.jpg"><img src="previa/ebook-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/ebook-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/ebook-4.jpg" alt="" loading="lazy"></div></div></div>
     </div>
   </section>
 
@@ -252,13 +303,13 @@
           <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20a%20Biblioteca%20Completa." class="btn btn-ouro" data-produto="combo" target="_blank" rel="noopener">Quero a Biblioteca Completa</a></div></div>
       <div class="produtos">
         <div class="produto" id="manual"><img src="prod-manual.jpg" alt="Manual da Bíblia" loading="lazy">
-          <div class="corpo"><h3>Manual da Bíblia</h3><p>Os 66 livros explicados, um por um: autor, data, resumo, Cristo e o Doce Espírito Santo em cada livro, linha do tempo e aplicação prática. 161 páginas.</p><div class="preco">R$ 37<small>pagamento único · PDF</small></div>
+          <div class="corpo"><h3>Manual da Bíblia</h3><p>Os 66 livros explicados, um por um: autor, data, resumo, Cristo e o Doce Espírito Santo em cada livro, linha do tempo e aplicação prática. 161 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/manual-1.jpg"><img src="previa/manual-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/manual-2.jpg"><img src="previa/manual-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/manual-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/manual-4.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 37<small>pagamento único · PDF</small></div>
           <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Manual%20da%20B%C3%ADblia." class="btn btn-escuro" data-produto="manual" target="_blank" rel="noopener">Quero este material</a></div></div>
         <div class="produto" id="estudos"><img src="prod-estudos.jpg" alt="Pacote Estudos Bíblicos" loading="lazy">
-          <div class="corpo"><h3>Pacote Estudos Bíblicos</h3><p>Seis estudos em PDF: Enoque, Seitas e Heresias, O Anticristo, Escatologia, Planos de Leitura e Efésios. Mais de 200 páginas.</p><div class="preco">R$ 47<small>pagamento único · PDF</small></div>
+          <div class="corpo"><h3>Pacote Estudos Bíblicos</h3><p>Seis estudos em PDF: Enoque, Seitas e Heresias, O Anticristo, Escatologia, Planos de Leitura e Efésios. Mais de 200 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/estudos-1.jpg"><img src="previa/estudos-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/estudos-2.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-4.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/estudos-5.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 47<small>pagamento único · PDF</small></div>
           <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Pacote%20Estudos%20B%C3%ADblicos." class="btn btn-escuro" data-produto="estudos" target="_blank" rel="noopener">Quero este material</a></div></div>
         <div class="produto" id="planos"><img src="prod-planos.jpg" alt="Planos de Leitura Bíblica" loading="lazy">
-          <div class="corpo"><h3>Planos de Leitura Bíblica</h3><p>Oito jornadas para ler a Bíblia com constância, no seu ritmo. Perfeito para usar junto com o devocional. 48 páginas.</p><div class="preco">R$ 12,90<small>pagamento único · PDF</small></div>
+          <div class="corpo"><h3>Planos de Leitura Bíblica</h3><p>Oito jornadas para ler a Bíblia com constância, no seu ritmo. Perfeito para usar junto com o devocional. 48 páginas.</p><div class="por-dentro"><h4>Folheie por dentro</h4><div class="folhas"><button class="folha" data-ampliar="previa/planos-1.jpg"><img src="previa/planos-1.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><button class="folha" data-ampliar="previa/planos-2.jpg"><img src="previa/planos-2.jpg" alt="Página de amostra" loading="lazy"><span class="ver">Ler</span></button><div class="folha trancada"><img src="previa/planos-3.jpg" alt="" loading="lazy"></div><div class="folha trancada"><img src="previa/planos-4.jpg" alt="" loading="lazy"></div></div></div><div class="preco">R$ 12,90<small>pagamento único · PDF</small></div>
           <a href="https://wa.me/5594984251206?text=Ol%C3%A1%2C%20Dr.%20Denis%21%20Quero%20comprar%20o%20material%3A%20Planos%20de%20Leitura%20B%C3%ADblica." class="btn btn-escuro" data-produto="planos" target="_blank" rel="noopener">Quero este material</a></div></div>
       </div>
       
@@ -297,5 +348,21 @@
   </section>
 
   <footer><div class="container">© Denis Willian Cruz · <a href="./">Voltar ao site</a></div></footer>
+  <div class="leitor" id="leitor" role="dialog" aria-modal="true"><button aria-label="Fechar">×</button><img alt="Página de amostra"><p>Amostra · o conteúdo completo vem no material</p></div>
+  <script>
+  (function(){
+    var v=document.getElementById('vitrine'); if(!v) return;
+    var sl=[].slice.call(v.querySelectorAll('.slide')), pt=[].slice.call(document.querySelectorAll('#pontos button')), lg=document.getElementById('legenda'), i=0, t;
+    function ir(n){ sl[i].classList.remove('ativo'); pt[i].classList.remove('ativo'); i=(n+sl.length)%sl.length;
+      var img=sl[i].querySelector('img'); if(img.loading==='lazy') img.loading='eager';
+      sl[i].classList.add('ativo'); pt[i].classList.add('ativo'); lg.style.opacity=0; setTimeout(function(){lg.textContent=sl[i].dataset.legenda; lg.style.opacity=1;},350); }
+    function auto(){ clearInterval(t); t=setInterval(function(){ir(i+1)},5500); }
+    pt.forEach(function(b,k){ b.addEventListener('click',function(){ir(k);auto();}); }); auto();
+    var L=document.getElementById('leitor'), LI=L.querySelector('img');
+    document.querySelectorAll('[data-ampliar]').forEach(function(b){ b.addEventListener('click',function(){ LI.src=b.dataset.ampliar; L.classList.add('aberto'); }); });
+    L.addEventListener('click',function(e){ if(e.target!==LI) L.classList.remove('aberto'); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') L.classList.remove('aberto'); });
+  })();
+  </script>
 </body>
 </html>
