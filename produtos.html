@@ -140,6 +140,23 @@
       .autor-grade { grid-template-columns: .8fr 1.2fr; }
       .barra-compra { display: none; }
     }
+
+    /* ===== preço por dia ===== */
+    .faixa-preco{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 4px;padding:10px 18px 10px 12px;border-radius:22px;background:rgba(18,13,11,.55);border:1px solid rgba(201,146,46,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f5ebdc;font-size:14.5px;line-height:1.3}
+    .faixa-preco b.gratis{background:var(--grad);color:#1b1209;padding:5px 12px;border-radius:999px;font-weight:700;letter-spacing:.02em}
+    .faixa-preco strong{color:#f2c879;font-size:17px}
+    .investimento{margin:56px auto 0;max-width:760px;text-align:center;padding:42px 26px;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(233,184,96,.22),rgba(18,13,11,0) 70%),#140d09;color:#f5ebdc;position:relative;overflow:hidden}
+    .investimento .rotulo{justify-content:center;color:#e9b860}
+    .investimento .por-dia{font-family:"Playfair Display",serif;font-size:clamp(64px,17vw,120px);line-height:1;margin:10px 0 4px;background:linear-gradient(180deg,#ffe7a8,#e9b860 60%,#b5822c);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .investimento .por-dia small{display:block;margin-top:6px;font-size:.3em;letter-spacing:.2em;text-transform:uppercase;-webkit-text-fill-color:#f5ebdc;color:#f5ebdc;font-family:inherit;margin-left:6px}
+    .investimento p{color:#d9cbb4;max-width:520px;margin:10px auto 0}
+    .investimento .contas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+    .investimento .contas span{border:1px solid rgba(233,184,96,.35);border-radius:999px;padding:8px 16px;font-size:14px;color:#f5ebdc}
+    .plano .dia{display:block;margin-top:4px;font-size:15px;color:var(--bronze);font-weight:600}
+    .revela{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+    .revela.visivel{opacity:1;transform:none}
+    .planos-grade .plano.revela:nth-child(2){transition-delay:.18s}
+    @media (prefers-reduced-motion: reduce){.revela{opacity:1;transform:none;transition:none}}
   </style>
 
   <style>
@@ -232,6 +249,7 @@
     <div class="conteudo"><div class="container">
       <span class="selo">Devocional · E-book · Materiais</span>
       <h1>Doce Espírito Santo: <em>um amigo íntimo</em></h1>
+      <a href="#investimento" class="faixa-preco"><b class="gratis">7 dias grátis</b><span>depois, a partir de <strong>R$ 0,40 por dia</strong></span></a>
       <p class="legenda" id="legenda">E-book · Doce Espírito Santo: Um Amigo Íntimo</p>
       <div class="pontos" id="pontos"><button aria-label="Imagem 1" class="ativo"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button><button aria-label="Imagem 5"></button><button aria-label="Imagem 6"></button></div>
       <div class="atalhos"><a href="#devocional">Devocional · 7 dias grátis</a><a href="#ebook">E-book</a><a href="#materiais">Materiais</a><a href="#combo">Combo · R$ 97</a></div>
@@ -247,7 +265,7 @@
           <div class="rotulo">App · 365 dias</div>
           <h2>Devocional Doce Espírito Santo</h2>
           <p class="texto-suave">Um encontro por dia para aprender a perceber a presença do Doce Espírito Santo: a Bíblia, a oração e o silêncio diante dele.</p>
-          <ul class="lista-curta"><li>Texto bíblico com contexto, reflexão e oração</li><li>Prática de presença com fundo musical</li><li>Narração em áudio de cada dia</li><li>Diário espiritual e progresso salvos na sua conta</li></ul>
+          <ul class="lista-curta"><li>365 dias em 12 temas, um para cada mês</li><li>Cada dia com 13 partes: texto bíblico, contexto histórico, estudo exegético, línguas originais, teologia, reflexão, oração e contemplação</li><li>Narração em áudio de todos os dias</li><li>A Bíblia completa, de Gênesis a Apocalipse</li><li>52 práticas de presença com cronômetro e música suave</li><li>Diário espiritual e progresso salvos na sua conta</li></ul>
           <a href="https://doce-espirito-santo-app.vercel.app" class="btn btn-ouro" target="_blank" rel="noopener">Começar grátis no app</a>
           <p class="nota-btn">Os 7 primeiros dias são grátis, sem cartão.</p>
         </div>
@@ -260,10 +278,17 @@
         <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><strong>Diário espiritual e progresso</strong><span>Suas anotações e sua jornada ficam salvas na sua conta.</span></div></div>
         <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><strong>12 meses, 52 semanas, 365 dias</strong><span>Uma jornada organizada para um ano inteiro de intimidade.</span></div></div>
       
-      <div style="text-align:center;margin-top:56px"><div class="rotulo" style="justify-content:center">Planos do devocional</div><h2>Para continuar depois dos 7 dias</h2></div>
+      </div>
+      <div class="investimento revela" id="investimento">
+        <div class="rotulo">Seu investimento</div>
+        <div class="por-dia">R$ 0,40<small>por dia</small></div>
+        <p>Menos de 50 centavos por dia para ter, todos os dias, um tempo de leitura, oração e presença diante do Eterno.</p>
+        <div class="contas"><span>Comece com 7 dias grátis</span><span>Sem cartão para testar</span></div>
+      </div>
+      <div style="text-align:center;margin-top:56px" class="revela"><div class="rotulo" style="justify-content:center">Planos do devocional</div><h2>Para continuar depois dos 7 dias</h2></div>
       <div class="planos-grade">
-        <div class="plano"><span class="selo-plano">Mais escolhido</span><h3>Anual</h3><div class="valor">R$ 147<small>/ano</small></div><p>Equivale a R$ 12,25 por mês. Os 365 dias completos.</p><a href="https://pay.kiwify.com.br/biLMQ3U" class="btn btn-ouro" target="_blank" rel="noopener">Assinar o anual</a></div>
-        <div class="plano claro"><h3>Mensal</h3><div class="valor">R$ 19,90<small>/mês</small></div><p>Cancele quando quiser.</p><a href="https://pay.kiwify.com.br/Otggh2I" class="btn btn-escuro" target="_blank" rel="noopener">Assinar o mensal</a></div>
+        <div class="plano revela"><span class="selo-plano">Mais escolhido</span><h3>Anual</h3><div class="valor">R$ 147<small>/ano</small></div><span class="dia">R$ 0,40 por dia</span><p>Equivale a R$ 12,25 por mês. Os 365 dias completos.</p><a href="https://pay.kiwify.com.br/biLMQ3U" class="btn btn-ouro" target="_blank" rel="noopener">Assinar o anual</a></div>
+        <div class="plano claro revela"><h3>Mensal</h3><div class="valor">R$ 19,90<small>/mês</small></div><span class="dia">R$ 0,66 por dia</span><p>Cancele quando quiser.</p><a href="https://pay.kiwify.com.br/Otggh2I" class="btn btn-escuro" target="_blank" rel="noopener">Assinar o mensal</a></div>
       </div>
       
       <p class="nota-btn" style="text-align:center;margin-top:22px">Depois do pagamento, entre no app com o mesmo e-mail da compra. Cada assinatura pode ser usada em até 2 aparelhos.</p>
@@ -364,5 +389,6 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') L.classList.remove('aberto'); });
   })();
   </script>
+<script>(function(){var els=document.querySelectorAll('.revela');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visivel')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}})},{threshold:.18});els.forEach(function(e){io.observe(e)})})();</script>
 </body>
 </html>
